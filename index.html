@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salam Caption</title>
+<meta name="claude:search" content="Product landing page for Salam Caption, a free Windows app that turns a Quran recitation into a captioned and translated video. The first screen is a night island scene where ayahs light up word by word above a working timeline. Shows how it works, a full video tutorial with chapters, languages, video shapes, riwayat and a download. English and Arabic.">
+<meta name="description" content="Free Windows app. Add a recitation and get a Quran video with the ayahs, the timing and a published translation.">
+<meta name="theme-color" content="#041318">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/zain-bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site.css">
+<meta property="og:type" content="website"><meta property="og:title" content="Salam Caption"><meta property="og:description" content="Turn a recitation into a captioned Quran video. Free, for Windows."><meta property="og:url" content="https://otmankarmidi.github.io/salam-caption/"><meta property="og:image" content="https://otmankarmidi.github.io/salam-caption/img/f169.webp"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#how" data-t="skip">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="34" height="34"><b>Salam Caption</b></a>
+  <nav>
+    <a href="#how" data-t="nHow">How it works</a>
+    <a href="#tutorial" data-t="nTut">Tutorial</a>
+    <a href="#languages" data-t="nLang">Languages</a>
+    <a href="#export" data-t="nExport">Export</a>
+    <a href="#questions" data-t="nFaq">Questions</a>
+  </nav>
+  <button id="lang" class="quiet" type="button" lang="ar">العربية</button>
+  <a class="btn small" data-get href="https://github.com/otmankarmidi/salam-caption/releases/latest/download/Salam-Caption-Setup.exe" data-t="get">Download</a>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="sky"><img src="img/night.webp" alt="" width="2400" height="1340" fetchpriority="high"></div>
+  <div class="pitch">
+    <h1 id="h1" data-t="h1">Turn a recitation into a captioned Quran video</h1>
+    <p data-t="sub">Add the audio. Salam Caption finds the ayahs, times every word and adds a published translation.</p>
+    <div class="cta"><a class="btn" data-get href="https://github.com/otmankarmidi/salam-caption/releases/latest/download/Salam-Caption-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6 10.4 4.500v7H3zm8.600-1.300L21 3v8.500h-9.400zM3 12.700h7.400v7L3 18.600zm8.600 0H21V21l-9.400-1.300z"/></svg><span data-t="dl">Download for Windows</span></a>
+    <small data-t="dlNote">Free. Version 5.0, 7.8 MB.</small></div>
+  </div>
+  <div class="player" id="player">
+    <div class="cap" id="cap" aria-live="off"><p id="ar" lang="ar" dir="rtl"></p><p id="tr" dir="ltr"></p></div>
+    <div class="dock">
+      <div class="keys">
+        <button id="pp" type="button" class="round" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ppi" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button>
+        <output id="clock">0:05</output>
+        <div class="chips" id="chips" role="group" aria-label="Translation"></div>
+      </div>
+      <div class="line" id="line" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0" aria-valuemax="66" aria-valuenow="5"><div class="clips" id="clips"></div><canvas id="wave"></canvas><i id="head"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="h2how">
+  <div class="intro"><h2 id="h2how" data-t="howH">From audio file to finished video</h2><p data-t="howP">These are pictures of the app itself. The surah here is Al-Mulk.</p></div>
+  <div class="deck">
+    <article class="card"><div><h3 data-t="s1h">Add the recitation</h3><p data-t="s1p">Drop in one or more audio or video files. Choose the shape, the riwayah and the translation, then press Create.</p></div><figure><img src="img/new.webp" alt="The New project window with recitation, shape, riwayah and translation" width="1400" height="874" loading="lazy"></figure></article>
+    <article class="card"><div><h3 data-t="s2h">The ayahs write themselves</h3><p data-t="s2p">The app listens, finds each ayah and puts it at its moment on the timeline, with its translation. Every word gets its own time, so it can light up as it is recited.</p></div><figure><img src="img/editor.webp" alt="The editor with the ayah list, the video and the timeline" width="1920" height="1200" loading="lazy"></figure></article>
+    <article class="card"><div><h3 data-t="s3h">Check it once, quickly</h3><p data-t="s3p">Quick check plays each caption by itself. Press Enter when it is right. If not, move its start, choose other words or pick the right ayah.</p></div><figure><img src="img/check.webp" alt="Quick check with the words of ayah 67:1 and their meanings" width="1920" height="1200" loading="lazy"></figure></article>
+    <article class="card"><div><h3 data-t="s4h">Make it yours</h3><p data-t="s4p">Use your own picture or video behind the words, change the colours, add your logo. Save the look as a template and the next video starts from it.</p></div><figure><img class="whole" src="img/mushaf.webp" alt="A video that shows the printed Mushaf page beside the surah name" width="1400" height="788" loading="lazy"></figure></article>
+  </div>
+</section>
+
+<section class="tut" id="tutorial" aria-labelledby="h2t">
+  <div class="intro"><h2 id="h2t" data-t="tH">Watch every step</h2><p data-t="tP">The full tutorial makes one video of Surah Al-Mulk, from the audio file to the export. 8 minutes, with Arabic text.</p></div>
+  <div class="film">
+    <video id="film" src="video/part1.mp4" controls preload="none" playsinline poster="img/tutorial.webp" width="1600" height="900" aria-label="Salam Caption tutorial"></video>
+    <div class="parts" id="parts" role="group" aria-label="Chapters"></div>
+  </div>
+  <p class="hush" data-t="tN">The video is silent on purpose. You hear the recitation only in the last part, while the translations are added.</p>
+</section>
+
+<section class="langs" id="languages" aria-labelledby="h2l">
+  <div class="intro"><h2 id="h2l" data-t="lH">More than 300 published translations</h2><p data-t="lP">Every translation is the published text, word for word. The app only chooses where to cut it between two captions.</p></div>
+  <div class="belt" id="belt" aria-hidden="true"></div>
+  <div class="pair">
+    <div><h3 data-t="l1h">One video for each language</h3><p data-t="l1p">Add French, Urdu and Turkish to the same project, look at each one, then export them all.</p></div>
+    <div><h3 data-t="l2h">Two languages in one video</h3><p data-t="l2p">Put English and Indonesian under the same ayah, each with its own size and colour.</p></div>
+    <div><h3 data-t="l3h">A look for each language</h3><p data-t="l3p">Change the design for one language only. The others stay as they are.</p></div>
+  </div>
+</section>
+
+<section class="export" id="export" aria-labelledby="h2e">
+  <div class="intro"><h2 id="h2e" data-t="eH">Three videos from one click</h2><p data-t="eP">Choose YouTube, Reels and square together. The app exports them one after the other while you do something else.</p></div>
+  <div class="trio" id="trio">
+    <figure style="--r:16/9"><img src="img/f169.webp" alt="The wide video" width="1200" height="674" loading="lazy"><figcaption><b>16:9</b><span data-t="yt">YouTube</span><i><u></u></i></figcaption></figure>
+    <figure style="--r:9/16"><img src="img/f916.webp" alt="The tall video" width="570" height="1014" loading="lazy"><figcaption><b>9:16</b><span data-t="rl">Reels, TikTok</span><i><u></u></i></figcaption></figure>
+    <figure style="--r:1/1"><img src="img/f11.webp" alt="The square video" width="800" height="800" loading="lazy"><figcaption><b>1:1</b><span data-t="ps">Posts</span><i><u></u></i></figcaption></figure>
+  </div>
+  <div class="fact"><p class="big"><span data-t="fA">3:25 minutes of video in</span> <strong data-t="fB">11 seconds</strong></p><p data-t="fN">Measured in the app with these three 1080p videos, on a laptop with a graphics chip and a still picture behind the words. A moving background or a slower PC takes longer.</p></div>
+</section>
+
+<section class="riw" id="riwayat" aria-labelledby="h2r">
+  <div><h2 id="h2r" data-t="rH">Eight riwayat, each with its own text</h2><p data-t="rP">Choose the riwayah of the reciter and the captions change at once, with their own letters and ayah numbers.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Riwayah"></div></div>
+  <div class="plate"><p id="rtext" lang="ar" dir="rtl"></p><p id="rname"></p></div>
+</section>
+
+<section class="more" aria-labelledby="h2m">
+  <h2 id="h2m" data-t="mH">The details are already taken care of</h2>
+  <div class="bento">
+    <figure class="tall"><img src="img/guide.webp" alt="A tall video with the TikTok buttons drawn over it" width="800" height="856" loading="lazy"><figcaption><h3 data-t="b1h">Nothing under the buttons</h3><p data-t="b1p">Guides for YouTube, Instagram, TikTok and Snapchat show the covered area. Move inside puts the text in the free part.</p></figcaption></figure>
+    <figure class="tall"><img src="img/sheikh.webp" alt="A list of sheikhs with their names as lettering" width="1000" height="1000" loading="lazy"><figcaption><h3 data-t="b2h">Names in Arabic lettering</h3><p data-t="b2p">All 114 surahs and 116 sheikhs have their name as lettering. Hundreds of other reciters are written in a clear font.</p></figcaption></figure>
+    <ul id="also">
+      <li data-t="a1">Long ayahs split by words, not in the middle of one</li>
+      <li data-t="a2">Volume, soft starts and soft endings</li>
+      <li data-t="a3">Cut a silence and close the gap</li>
+      <li data-t="a4">Rain or another sound behind the recitation</li>
+      <li data-t="a5">Shorts made from the ayahs you pick</li>
+      <li data-t="a6">Masks, blending and transitions for pictures</li>
+      <li data-t="a7">Open and save SRT subtitles</li>
+      <li data-t="a8">Export up to 4K, pause it and continue tomorrow</li>
+    </ul>
+  </div>
+</section>
+
+<section class="get" id="download" aria-labelledby="h2d">
+  <div><h2 id="h2d" data-t="dH">Install it in a minute</h2>
+    <ol><li data-t="d1">Download the setup file and open it.</li><li data-t="d2">If Windows says it protected your PC, click More info, then Run anyway. The file has no paid certificate, so Windows does not know it yet.</li><li data-t="d3">Click Install. Salam Caption is on your Desktop and in the Start menu.</li></ol>
+    <div class="cta"><a class="btn" data-get href="https://github.com/otmankarmidi/salam-caption/releases/latest/download/Salam-Caption-Setup.exe"><span data-t="dl">Download for Windows</span></a><small data-t="need">Windows 10 or 11, with Microsoft Edge or Google Chrome.</small></div></div>
+  <img src="img/setup.webp" alt="The Salam Caption setup window with an Install button" width="1170" height="750" loading="lazy">
+</section>
+
+<section class="faq" id="questions" aria-labelledby="h2q">
+  <h2 id="h2q" data-t="qH">Questions</h2>
+  <div>
+    <details open><summary data-t="q1">Is it really free?</summary><p data-t="r1">Yes. There is no account, no trial and no watermark. The app and its Quran data are for personal, non-commercial use.</p></details>
+    <details><summary data-t="q2">Where do my projects go?</summary><p data-t="r2">They stay on your PC, in Documents, Salam Caption. They are saved as you work. Removing the app does not delete them.</p></details>
+    <details><summary data-t="q3">What is sent over the internet?</summary><p data-t="r3">To find the ayahs, the recitation is sent to a service on Hugging Face. Translations, printed Mushaf pages and updates are also downloaded. Your projects are not uploaded.</p></details>
+    <details><summary data-t="q4">Are the ayahs always found correctly?</summary><p data-t="r4">Usually, but listen before you publish. Quick check goes through every caption with you, and you can correct each word and time.</p></details>
+    <details><summary data-t="q5">How do I get new versions?</summary><p data-t="r5">The first screen of the app tells you when there is one. Click Update now. Your projects stay as they are.</p></details>
+    <details><summary data-t="q6">Is there a Mac version?</summary><p data-t="r6">No, only Windows for now.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="brand"><img src="img/icon.svg" alt="" width="34" height="34"><b>Salam Caption</b></p>
+  <p><span data-t="by">Made by</span> <span lang="ar" dir="rtl">عثمان القرميدي</span></p>
+  <p class="credit" data-t="credit">Quran text, surah and sheikh names, fonts and the translation list come from Quran.com, the King Fahd Complex and zonetecde/QuranCaption (CC BY-NC 4.0). Ayah detection by QUD-Technologies on Hugging Face. English: Saheeh International. Other translations belong to their publishers.</p>
+  <p><a href="https://github.com/otmankarmidi/salam-caption/releases">GitHub</a> <a href="#top" data-t="up">Back to top</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

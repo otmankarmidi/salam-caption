@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Salam Detect</title>
+<meta name="description" content="Finds which ayahs are recited in a recording, and when every word is said. It works in your browser: the recording is never uploaded.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a2a31">
+<meta property="og:type" content="website"><meta property="og:title" content="Salam Detect"><meta property="og:description" content="Finds which ayahs are recited in a recording, and when every word is said."><meta property="og:url" content="https://otmankarmidi.github.io/salam-caption/detect/">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <img src="icon.svg" alt="" width="34" height="34">
+  <b>Salam Detect</b><span class="tag">Test version</span>
+  <a href="../">Salam Caption</a>
+  <button id="again" class="line" hidden>Open another recording</button>
+  <button id="about" class="line">About and help</button>
+</header>
+
+<main id="start">
+  <section class="open">
+    <h1>Which ayahs are recited, and when is every word said?</h1>
+    <p class="lead">Give it a recitation. It finds the ayahs, the stops between them and the time of every word.</p>
+    <div id="drop">
+      <svg viewBox="0 0 640 96" aria-hidden="true" id="wave"></svg>
+      <div class="row">
+        <button id="pick" class="main"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>Choose a recording</button>
+        <button id="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v3"/></svg><span>Record with the microphone</span></button>
+      </div>
+      <p>or drop a sound or video file here. MP3, WAV, M4A, OGG, FLAC, MP4, WEBM.</p>
+    </div>
+    <input type="file" id="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.ogg,.opus,.flac,.mp4,.webm,.mkv" hidden>
+    <ul class="facts">
+      <li><b>It stays on your computer.</b> The recording is never uploaded.</li>
+      <li><b>No daily limit.</b> Your own computer does the work.</li>
+      <li><b>First time only:</b> it downloads the free AI model (121 MB), then keeps it.</li>
+    </ul>
+  </section>
+</main>
+
+<main id="work" hidden>
+  <h1 id="step">Opening the recording</h1>
+  <div class="bar"><i id="fill"></i></div>
+  <p id="note"></p>
+  <button id="stop">Cancel</button>
+</main>
+
+<main id="result" hidden>
+  <section class="top">
+    <h1 id="title"></h1>
+    <p id="sum"></p>
+  </section>
+  <section class="view">
+    <canvas id="near" height="128" aria-label="The sound around the present moment, with the words"></canvas>
+    <canvas id="all" height="46" aria-label="The whole recording. Click to go to a moment"></canvas>
+    <div class="row play">
+      <button id="play" class="main" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><span>Play</span></button>
+      <span id="time">0:00</span>
+      <label class="check"><input type="checkbox" id="follow" checked> Follow the text</label>
+      <audio id="audio" preload="auto"></audio>
+    </div>
+  </section>
+  <div class="cols">
+    <section id="list" aria-label="The parts found"></section>
+    <aside>
+      <section>
+        <h2>Save</h2>
+        <label for="per">One caption for each</label>
+        <select id="per"><option value="phrase">phrase, from stop to stop</option><option value="ayah">ayah</option><option value="word">word</option></select>
+        <label class="check"><input type="checkbox" id="numbers" checked> Write the ayah number</label>
+        <button id="srt" class="main">Save SRT captions</button>
+        <button id="qc">Save for Quran Caption (JSON)</button>
+        <details>
+          <summary>How to test it in Quran Caption</summary>
+          <ol>
+            <li>Put the same recording on its timeline.</li>
+            <li>Open Subtitles, then Tools, then Auto-segment. Choose Cloud, then Import Hugging Face JSON, and pick the JSON file. This makes the Arabic captions with our times.</li>
+            <li>The SRT goes in after that: Tools, then Import SRT translation. Quran Caption only accepts an SRT as a translation, on captions that already exist.</li>
+          </ol>
+        </details>
+      </section>
+      <section>
+        <h2>Stops</h2>
+        <label for="pause">Shortest stop: <output id="pauseV"></output></label>
+        <input type="range" id="pause" min="0.2" max="1" step="0.05">
+        <p class="small">Lower: more, shorter captions. Higher: fewer, longer ones.</p>
+        <label for="left">Start each caption earlier by: <output id="leftV"></output></label>
+        <input type="range" id="left" min="0" max="0.5" step="0.05">
+        <label for="right">End each caption later by: <output id="rightV"></output></label>
+        <input type="range" id="right" min="0" max="0.8" step="0.05">
+        <button id="reset" class="line">Back to normal</button>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<div id="msg" role="alert" hidden><p></p><button>Close</button></div>
+
+<dialog id="notice">
+  <h2>Before you start</h2>
+  <p>This Quranic Teacher is an artificial-intelligence model that may make mistakes. It is intended for assistance only and must not be relied upon. It is not a replacement for a proficient, authorized teacher, because the Quran is only received through oral transmission (mushafahah).</p>
+  <p lang="ar" dir="rtl">هذا المعلّم القرآني نموذج ذكاء اصطناعي قد يخطئ؛ فهو للإعانة فقط ولا يُعتمد عليه، وليس بديلاً عن معلّمٍ مُتقِنٍ مُجاز؛ لأنّ القرآن لا يُؤخذ إلا بالمشافهة.</p>
+  <button id="agree" class="main">I understand</button>
+</dialog>
+
+<dialog id="help">
+  <h2>About and help</h2>
+  <p>The AI only listens to the sounds. The words you see come from the text of the Quran, never from the AI. It knows the reading of Hafs; other readings are not supported yet.</p>
+  <p>It also finds the isti'adha, the basmala, amin, takbir and tasleem, a phrase the reciter repeats, and words that were skipped.</p>
+  <h3>Please check the result</h3>
+  <p>This Quranic Teacher is an artificial-intelligence model that may make mistakes. It is intended for assistance only and must not be relied upon. It is not a replacement for a proficient, authorized teacher, because the Quran is only received through oral transmission (mushafahah).</p>
+  <p lang="ar" dir="rtl">هذا المعلّم القرآني نموذج ذكاء اصطناعي قد يخطئ؛ فهو للإعانة فقط ولا يُعتمد عليه، وليس بديلاً عن معلّمٍ مُتقِنٍ مُجاز؛ لأنّ القرآن لا يُؤخذ إلا بالمشافهة.</p>
+  <h3>Keys</h3>
+  <p>Space: play or pause. Left and right arrows: 2 seconds back or forward.</p>
+  <h3>Made with</h3>
+  <ul>
+    <li><a href="https://huggingface.co/obadx/muaalem-fastconformer-base-v1" target="_blank" rel="noopener">Quran Muaalem</a> by obadx, the model that listens. Quran Muaalem License 1.1: <a href="licenses/Quran-Muaalem-LICENSE.txt" target="_blank">licence</a>, <a href="licenses/Quran-Muaalem-NOTICE.txt" target="_blank">notice</a>.</li>
+    <li><a href="https://github.com/obadx/quran-transcript" target="_blank" rel="noopener">quran-transcript</a> (MIT), which gave the sounds of each word, from the text of <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a>.</li>
+    <li><a href="https://github.com/zonetecde/QuranCaption" target="_blank" rel="noopener">zonetecde/QuranCaption</a> (CC BY-NC 4.0), for the printed text of the ayahs.</li>
+    <li><a href="https://github.com/google-ai-edge/LiteRT" target="_blank" rel="noopener">LiteRT.js</a> by Google (<a href="litert/LICENSE.txt" target="_blank">Apache 2.0</a>), which runs the model in the browser.</li>
+  </ul>
+  <button id="closeHelp" class="main">Close</button>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

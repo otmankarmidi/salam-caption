@@ -3,8 +3,8 @@
 const pad = (n, k = 2) => String(n).padStart(k, '0');
 const stamp = (t) => { const m = Math.max(0, Math.round(t * 1000)); return `${pad(Math.floor(m / 3600000))}:${pad(Math.floor(m / 60000) % 60)}:${pad(Math.floor(m / 1000) % 60)},${pad(m % 1000, 3)}`; };
 const digits = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
-/** The words as written in the mushaf, with the ayah number after the last word of an ayah. */
-export const text = (words, numbers) => words.map((w) => w.ar + (numbers && w.last ? ` ﴿${digits(w.a)}﴾` : '')).join(' ');
+/** The words as written in the mushaf, with the ayah number after the last word of an ayah. No brackets: the Quran fonts draw their own frame around the number. */
+export const text = (words, numbers) => words.map((w) => w.ar + (numbers && w.last ? ' ' + digits(w.a) : '')).join(' ');
 
 /** One caption per 'phrase' (between two stops), 'ayah' or 'word': [{start, end, words}] */
 export function cues(parts, per) {

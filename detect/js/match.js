@@ -287,6 +287,8 @@ export function read(q, L, n, E, { pause = 0.4, left = 0.1, right = 0.2, onStep 
     if (k === chunks.length - 1) end(c.low > 0.06 ? c.l : Math.min(T, d.b[c.i1 - 1] / FPS + 0.2));
   });
   for (const s of out) if (s.words.length) { let a = 0, m = 0; for (const w of s.words) { const k = q.C[w[0]].length; a += w[3] * k; m += k; } s.sure = a / m; }
+  // a part never runs past the start of the next one
+  out.forEach((s, i) => { const nx = out[i + 1]; if (!nx || s.end <= nx.start) return; s.end = Math.max(s.start + 0.05, nx.start); const w = s.words.at(-1); if (w) { w[1] = Math.min(w[1], s.end - 0.05); w[2] = s.end; if (s.words.length > 1) s.words.at(-2)[2] = Math.min(s.words.at(-2)[2], w[1]); } });
   // a little air around every part, never over its neighbour
   const air = out.map((s, i) => [Math.min(left, i ? Math.max(0, (s.start - out[i - 1].end) / 3) : s.start), Math.min(right, i + 1 < out.length ? Math.max(0, (out[i + 1].start - s.end) * 2 / 3) : Math.max(0, T - s.end))]);
   out.forEach((s, i) => { s.start -= air[i][0]; s.end += air[i][1]; });
